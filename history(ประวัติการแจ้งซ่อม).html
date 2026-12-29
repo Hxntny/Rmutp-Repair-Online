@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <!-- กำหนดให้แสดงภาษาไทยได้ถูกต้อง (UTF-8) -->
+    <meta charset="UTF-8">
+    <!-- ปรับหน้าให้พอดีกับจอมือถือ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ชื่อที่แสดงบนแท็บเบราว์เซอร์ -->
+    <title>ประวัติการแจ้งซ่อม | ระบบแจ้งซ่อมออนไลน์</title>
+    <!-- คำอธิบายหน้าเว็บสำหรับการค้นหา -->
+    <meta name="claude:search" content="ตัวอย่างระบบแจ้งซ่อมและขอรับบริการ Onsite ด้านไอทีของมหาวิทยาลัย กรอกคำร้อง ติดตามสถานะ และอ่านคู่มือ โทนม่วง An IT repair request and ticket tracking mockup.">
+    <!-- โหลด Tailwind CSS สำหรับจัดหน้าตาด้วยชื่อคลาส -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- โหลดฟอนต์ Kanit และ Sarabun -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- โหลดไอคอน Font Awesome -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+    
+    <script src="config.js"></script>
+    <!-- CSS เพิ่มเติม: ฟอนต์ พื้นหลัง เอฟเฟกต์ค่อย ๆ ปรากฏ และแถบเลื่อน -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- เนื้อหาทั้งหมดที่แสดงบนหน้าเว็บ -->
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <div class="h-1.5 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 w-full"></div>
+
+    <!-- ส่วนหัว: โลโก้ ชื่อระบบ และเมนู (ติดอยู่บนสุดเวลาเลื่อน) -->
+    <header class="bg-rmutp-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/10 border border-gold-400/50 flex items-center justify-center flex-shrink-0 shadow-inner">
+                        <svg class="w-8 h-8 sm:w-9 sm:h-9 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-heading font-semibold tracking-wide leading-tight text-white">
+                            ระบบขอรับบริการและแจ้งซ่อมออนไลน์ (Onsite Service Request)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-purple-200 flex items-center gap-1.5 mt-0.5">
+                            <i class="fa-solid fa-building-columns text-gold-400 text-xs"></i>
+                            มหาวิทยาลัยเทคโนโลยีราชมงคลพระนครเหนือ
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-3 text-xs text-purple-100 bg-rmutp-900/60 px-3.5 py-2 rounded-lg border border-purple-700/50">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <div>
+                        <div class="font-medium text-white">ระบบเปิดให้บริการปกติ</div>
+                        <div class="text-[11px] text-purple-300">สำนักวิทยบริการและเทคโนโลยีสารสนเทศ</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แถบเมนูสลับหน้า -->
+            <nav class="flex space-x-1 sm:space-x-2 border-t border-purple-700/60 overflow-x-auto no-scrollbar pt-1" role="tablist">
+                <!-- ปุ่มเมนูหน้าแรก -->
+                <a href="index.html" id="tab-home" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-heading font-medium border-b-2 border-transparent text-purple-200 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-house"></i>
+                    <span>หน้าแรก</span>
+                </a>
+                <!-- ปุ่มเมนูยื่นคำร้อง -->
+                <a href="request.html" id="tab-form" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-heading font-medium border-b-2 border-transparent text-purple-200 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-file-pen"></i>
+                    <span>ยื่นคำร้อง (Onsite)</span>
+                </a>
+                <a href="network.html" id="tab-network" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-heading font-medium border-b-2 border-transparent text-purple-200 whitespace-nowrap"><i class="fa-solid fa-network-wired"></i><span>ระบบเครือข่าย</span></a>
+                <!-- ปุ่มเมนูติดตามสถานะ -->
+                <a href="track.html" id="tab-track" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-heading font-medium border-b-2 border-transparent text-purple-200 hover:text-white hover:border-purple-400 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <span>ติดตามสถานะคำร้อง</span>
+                    <span id="ticket-count-badge" class="ml-1 bg-gold-500 text-rmutp-900 text-xs font-bold px-2 py-0.5 rounded-full">2</span>
+                </a>
+                <!-- ปุ่มเมนูคู่มือ -->
+                <a href="history.html" id="tab-history" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-heading font-medium border-b-2 border-gold-400 text-gold-400 whitespace-nowrap"><i class="fa-solid fa-clock-rotate-left"></i><span>ประวัติการแจ้งซ่อม</span></a>
+                <a href="guide.html" id="tab-guide" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-heading font-medium border-b-2 border-transparent text-purple-200 hover:text-white hover:border-purple-400 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>คู่มือการใช้งาน</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ที่แสดงข้อความแจ้งเตือนมุมจอ -->
+        <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+        <!-- หน้าประวัติการแจ้งซ่อม -->
+        <section id="view-history" class="fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <h2 class="p-5 font-heading font-semibold text-lg text-rmutp-800 border-b border-slate-200"><i class="fa-solid fa-clock-rotate-left text-gold-500"></i> ประวัติการแจ้งซ่อม</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-100 text-slate-600"><tr><th class="p-3">วันที่แจ้ง</th><th class="p-3">เลขที่คำร้อง</th><th class="p-3">เรื่อง</th><th class="p-3">สถานะ</th><th class="p-3">จัดการ</th></tr></thead>
+                        <!-- แถวข้อมูล (สร้างด้วย JavaScript) -->
+                        <tbody id="historyBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ส่วนท้าย: หน่วยงานผู้ดูแลและช่องทางติดต่อ -->
+    <footer class="bg-rmutp-900 text-purple-200 border-t border-rmutp-700 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div>
+                    <h4 class="font-heading font-semibold text-white text-base mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-building-columns text-gold-400"></i>
+                        สำนักวิทยบริการและเทคโนโลยีสารสนเทศ
+                    </h4>
+                    <p class="text-purple-300 leading-relaxed">
+                        มหาวิทยาลัยเทคโนโลยีราชมงคลพระนครเหนือ<br>
+                        ให้บริการสนับสนุนด้านเทคโนโลยีสารสนเทศ เครือข่าย และโสตทัศนูปกรณ์สำหรับนักศึกษาและบุคลากร
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-heading font-semibold text-white text-base mb-2">ช่องทางการติดต่อ</h4>
+                    <ul class="space-y-1.5 text-purple-300">
+                        <li><i class="fa-solid fa-phone text-gold-400 w-5"></i> โทรศัพท์: 02-XXX-XXXX ต่อ 1122</li>
+                        <li><i class="fa-solid fa-envelope text-gold-400 w-5"></i> อีเมล: it-service@rmutp.ac.th</li>
+                        <li><i class="fa-solid fa-clock text-gold-400 w-5"></i> เวลาทำการ: จันทร์ - ศุกร์ 08:30 - 16:30 น.</li>
+                    </ul>
+                </div>
+                <div class="md:text-right flex flex-col justify-end">
+                    <p class="text-xs text-purple-400">
+                        © 2569 มหาวิทยาลัยเทคโนโลยีราชมงคลพระนครเหนือ.<br>
+                        สงวนลิขสิทธิ์.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- หน้าต่างแจ้งว่าส่งคำร้องสำเร็จ -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden fade-in">
+            <div class="bg-emerald-600 p-6 text-center text-white">
+                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-check text-3xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl">ส่งคำร้องสำเร็จเรียบร้อย!</h3>
+                <p class="text-emerald-100 text-sm mt-1">ระบบได้บันทึกข้อมูลคำร้องของคุณแล้ว</p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                    <div class="text-xs text-slate-500 mb-1">เลขที่คำร้องของคุณ (Ticket ID)</div>
+                    <div id="modalTicketId" class="font-heading font-bold text-2xl text-rmutp-800 tracking-wider">ROS-2569-0000</div>
+                </div>
+                <div class="text-sm text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+                    <div class="flex justify-between"><span class="text-slate-500">หัวข้อเรื่อง:</span> <span id="modalSubject" class="font-medium text-slate-800 text-right max-w-[60%] truncate">-</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">สถานที่:</span> <span id="modalLocation" class="font-medium text-slate-800 text-right max-w-[60%] truncate">-</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">วันเวลานัดหมาย:</span> <span id="modalSchedule" class="font-medium text-slate-800 text-right">-</span></div>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-heading font-medium text-sm hover:bg-slate-50 transition">
+                        ปิดหน้าต่าง
+                    </button>
+                    <button onclick="goToTrackingFromModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-rmutp-800 text-white font-heading font-medium text-sm hover:bg-rmutp-700 transition">
+                        ดูสถานะคำร้อง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- หน้าต่างรายละเอียดคำร้อง -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="bg-rmutp-800 text-white px-6 py-4 flex items-center justify-between sticky top-0">
+                <div>
+                    <h3 class="font-heading font-semibold text-base">รายละเอียดคำร้อง</h3>
+                    <p id="detailTicketId" class="text-xs text-gold-400 font-mono">ROS-2569-XXXX</p>
+                </div>
+                <button onclick="closeDetailModal()" class="text-purple-200 hover:text-white w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm" id="detailModalContent">
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-heading font-medium text-sm transition">
+                    ปิด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- โค้ด JavaScript ควบคุมการทำงานของระบบ -->
+    <script src="app.js"></script>
+</body>
+</html>
